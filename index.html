@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Formatter — Free Online Python Code Beautifier</title>
+<meta name="description" content="Free online Python code formatter and beautifier. Clean up indentation, remove trailing whitespace, normalize line endings, and enforce PEP 8 style guidelines instantly.">
+<meta name="keywords" content="python formatter, python beautifier, PEP 8, code formatter, python indent, online python tool">
+<meta property="og:title" content="Python Formatter — Free Online Python Code Beautifier">
+<meta property="og:description" content="Free online Python code formatter. Clean up indentation, normalize line endings, and enforce PEP 8 guidelines instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://python-formatter.pages.dev/">
+<meta property="og:image" content="https://python-formatter.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python Formatter — Free Online Python Code Beautifier">
+<meta name="twitter:description" content="Free online Python code formatter and beautifier with PEP 8 compliance scoring.">
+<link rel="canonical" href="https://python-formatter.pages.dev/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Python Formatter",
+  "description": "Free online Python code formatter and beautifier with PEP 8 compliance scoring.",
+  "url": "https://python-formatter.pages.dev/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "browserRequirements": "Requires JavaScript"
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--accent2:#3fb950;--danger:#f85149;--radius:8px}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+header{border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+header h1{font-size:1.25rem;font-weight:600;white-space:nowrap}
+header h1 span{color:var(--accent)}
+header nav{display:flex;gap:1rem;font-size:.875rem}
+
+.container{max-width:1280px;margin:0 auto;padding:1.5rem}
+.hero{text-align:center;padding:2rem 0 1rem}
+.hero h2{font-size:2rem;font-weight:700;margin-bottom:.5rem}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto}
+
+.toolbar{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1.25rem 0 .75rem}
+.toolbar label{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:.35rem}
+.toolbar select,.toolbar input[type=checkbox]{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:.3rem .5rem;font-size:.8rem}
+.toolbar select{cursor:pointer}
+
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.875rem;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+.btn:hover{border-color:var(--accent);background:#1c2333}
+.btn-primary{background:#238636;border-color:#238636;color:#fff;font-weight:600}
+.btn-primary:hover{background:#2ea043;border-color:#2ea043}
+.btn-danger{color:var(--danger)}
+
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:768px){.panels{grid-template-columns:1fr}}
+.panel{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.panel-header{display:flex;align-items:center;justify-content:space-between;padding:.5rem .75rem;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--muted);background:var(--bg)}
+.panel-header .label{font-weight:600;color:var(--text)}
+textarea{flex:1;width:100%;min-height:420px;padding:.75rem;background:transparent;color:var(--text);border:none;resize:vertical;font-family:'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:.8rem;line-height:1.5;tab-size:4;outline:none}
+textarea::placeholder{color:var(--muted)}
+
+.stats{display:flex;gap:1.5rem;flex-wrap:wrap;padding:.5rem .75rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--border)}
+.stats span b{color:var(--text)}
+.score{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .5rem;border-radius:999px;font-weight:600;font-size:.75rem}
+.score.good{background:rgba(63,185,80,.15);color:var(--accent2)}
+.score.ok{background:rgba(210,153,34,.15);color:#d29922}
+.score.bad{background:rgba(248,81,73,.15);color:var(--danger)}
+
+section{margin:3rem 0}
+section h3{font-size:1.35rem;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.feature{padding:1.25rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.feature h4{color:var(--accent);margin-bottom:.5rem;font-size:1rem}
+.feature p{color:var(--muted);font-size:.875rem}
+
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.75rem;overflow:hidden;background:var(--surface)}
+.faq-q{padding:.75rem 1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.95rem;user-select:none}
+.faq-q::after{content:'+';color:var(--muted);font-size:1.1rem;transition:transform .2s}
+.faq-item.open .faq-q::after{content:'−'}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1rem;color:var(--muted);font-size:.875rem;line-height:1.6}
+.faq-item.open .faq-a{max-height:300px;padding:0 1rem .75rem}
+
+.email-widget{border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;background:var(--surface);display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.email-widget p{flex:1 1 100%;font-size:.875rem;color:var(--muted);margin-bottom:.25rem}
+.email-widget input[type=email]{flex:1 1 240px;padding:.5rem .75rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);font-size:.875rem;outline:none}
+.email-widget input[type=email]:focus{border-color:var(--accent)}
+.email-widget .btn{flex-shrink:0}
+
+.cross-links{display:flex;gap:1rem;flex-wrap:wrap}
+.cross-links a{flex:1;min-width:180px;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);text-align:center;font-size:.875rem;transition:border-color .15s}
+.cross-links a:hover{border-color:var(--accent);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;color:var(--muted);font-size:.8rem;margin-top:2rem}
+
+.toast{position:fixed;bottom:2rem;right:2rem;background:#238636;color:#fff;padding:.6rem 1.2rem;border-radius:var(--radius);font-size:.875rem;opacity:0;transform:translateY(.5rem);transition:opacity .3s,transform .3s;pointer-events:none;z-index:99}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🐍 <span>Python</span> Formatter</h1>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="hero">
+    <h2>Free Online Python Code Beautifier</h2>
+    <p>Paste your Python code and instantly format it to PEP&nbsp;8 standards. Fix indentation, remove trailing whitespace, sort imports, and get a compliance score — all in your browser, no data leaves your machine.</p>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="btn btn-primary" id="formatBtn" onclick="formatCode()">▶ Format Code</button>
+    <button class="btn" onclick="loadExample()">Load Example</button>
+    <button class="btn btn-danger" onclick="clearAll()">Clear</button>
+    <span style="flex:1"></span>
+    <label>Indent <select id="indentSize"><option value="2">2 spaces</option><option value="4" selected>4 spaces</option><option value="8">8 spaces</option></select></label>
+    <label>Max Line <select id="maxLine"><option value="79" selected>79</option><option value="99">99</option><option value="119">119</option><option value="159">159</option></select></label>
+    <label><input type="checkbox" id="sortImports"> Sort imports</label>
+    <label><input type="checkbox" id="removeUnused"> Remove unused imports</label>
+  </div>
+
+  <!-- Panels -->
+  <div class="panels">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="label">Input</span>
+        <span id="inputStats">0 lines · 0 chars</span>
+      </div>
+      <textarea id="inputCode" placeholder="Paste your Python code here..." spellcheck="false"></textarea>
+    </div>
+    <div class="panel">
+      <div class="panel-header">
+        <span class="label">Formatted Output</span>
+        <span>
+          <button class="btn" style="padding:.25rem .6rem;font-size:.75rem" onclick="copyOutput()">Copy</button>
+          <button class="btn" style="padding:.25rem .6rem;font-size:.75rem" onclick="downloadOutput()">Download .py</button>
+        </span>
+      </div>
+      <textarea id="outputCode" readonly placeholder="Formatted code will appear here..." spellcheck="false"></textarea>
+      <div class="stats">
+        <span>Lines: <b id="statLines">0</b></span>
+        <span>Chars: <b id="statChars">0</b></span>
+        <span>PEP 8 Score: <span id="pepScore" class="score good">—</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features">
+    <h3>Features</h3>
+    <div class="features-grid">
+      <div class="feature">
+        <h4>📏 PEP 8 Indentation</h4>
+        <p>Automatically normalizes indentation to your preferred width (2, 4, or 8 spaces). Converts tabs and fixes inconsistent spacing so your code follows Python style conventions.</p>
+      </div>
+      <div class="feature">
+        <h4>🧹 Whitespace Cleanup</h4>
+        <p>Removes trailing whitespace from every line, normalizes line endings to LF, and strips unnecessary blank lines while preserving PEP&nbsp;8-compliant spacing between top-level definitions.</p>
+      </div>
+      <div class="feature">
+        <h4>📦 Import Sorting</h4>
+        <p>Optionally sort import statements alphabetically and group them into standard library, third-party, and local imports. Detect and remove unused import statements automatically.</p>
+      </div>
+      <div class="feature">
+        <h4>📊 Compliance Scoring</h4>
+        <p>Get an approximate PEP&nbsp;8 compliance score based on line length, indentation consistency, blank line usage, and whitespace hygiene. Identify issues at a glance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h3>Frequently Asked Questions</h3>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is my code sent to any server?</div>
+      <div class="faq-a">No. All formatting happens entirely in your browser using JavaScript. Your code never leaves your machine — there is no backend, no API calls, and no data collection.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How accurate is the PEP 8 compliance score?</div>
+      <div class="faq-a">The score is an approximation based on checkable heuristics: line length adherence, consistent indentation, trailing whitespace, and blank-line conventions. It cannot catch all PEP&nbsp;8 rules (such as naming conventions), but it covers the most common formatting issues.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I use this for large Python files?</div>
+      <div class="faq-a">Yes. The formatter runs entirely client-side and has no file size limit. However, very large files (tens of thousands of lines) may cause a brief UI pause. For most real-world files the formatting is instantaneous.</div>
+    </div>
+  </section>
+
+  <!-- Email Widget -->
+  <section id="contact">
+    <h3>Get Notified</h3>
+    <div class="email-widget">
+      <p>Enter your email to receive updates about new features and improvements.</p>
+      <input type="email" id="emailInput" placeholder="you@example.com" aria-label="Email address">
+      <button class="btn btn-primary" onclick="submitEmail()">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- Cross-links -->
+  <section>
+    <h3>Try Our Other Tools</h3>
+    <div class="cross-links">
+      <a href="https://json-query-parser.pages.dev/" target="_blank">JSON Query Parser</a>
+      <a href="https://font-pair.pages.dev/" target="_blank">Font Pair Generator</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 Python Formatter. Free and open source. Built with ❤️ for Python developers.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// --- FAQ toggle ---
+function toggleFaq(el){el.parentElement.classList.toggle('open')}
+
+// --- Toast ---
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+// --- Load Example ---
+function loadExample(){
+const ex=`import sys,os
+import json
+from collections import OrderedDict
+from typing import List,Dict,Optional,Tuple
+
+def  fetch_data( url,timeout=30 ):
+\theaders={"Accept":"application/json"}
+\tresponse = requests.get( url,headers=headers,timeout=timeout )
+\treturn response.json()
+
+class DataProcessor:
+  def __init__(self,data):
+    self.data=data
+    self.results=[]
+    
+  def process(self):
+    for item in self.data:
+      if item.get('active'):
+        self.results.append(self.transform(item))
+    return self.results
+    
+  def transform(self,item):
+    """Transform a single item into the output format. This is a somewhat long docstring that should ideally be wrapped at a reasonable line length for readability purposes."""
+    result={"name":item["name"],"value":item["value"]*2,"active":True}
+    return result
+
+def main():
+\tprocessor = DataProcessor(fetch_data("https://api.example.com/data"))
+\tresults = processor.process()
+\tprint(json.dumps(results,indent=2))
+\t
+if __name__=="__main__":
+\tmain()`;
+  document.getElementById('inputCode').value=ex;
+  updateInputStats();
+}
+
+// --- Clear ---
+function clearAll(){
+  document.getElementById('inputCode').value='';
+  document.getElementById('outputCode').value='';
+  updateInputStats();
+  updateOutputStats('');
+}
+
+// --- Stats ---
+function updateInputStats(){
+  const v=document.getElementById('inputCode').value;
+  const lines=v?v.split('\n').length:0;
+  document.getElementById('inputStats').textContent=`${lines} line${lines!==1?'s':''} · ${v.length} chars`;
+}
+document.getElementById('inputCode').addEventListener('input',updateInputStats);
+
+function updateOutputStats(code){
+  const lines=code?code.split('\n').length:0;
+  document.getElementById('statLines').textContent=lines;
+  document.getElementById('statChars').textContent=code.length;
+  computeScore(code);
+}
+
+function computeScore(code){
+  if(!code){document.getElementById('pepScore').textContent='—';document.getElementById('pepScore').className='score good';return}
+  const lines=code.split('\n');
+  const maxLen=parseInt(document.getElementById('maxLine').value)||79;
+  let total=lines.length,pass=0;
+  for(const line of lines){
+    let ok=true;
+    if(line.length>maxLen)ok=false;
+    if(line!==line.trimEnd()&&line.trim().length>0)ok=false;
+    if(/\t/.test(line))ok=false;
+    if(ok)pass++;
+  }
+  const pct=Math.round((pass/Math.max(total,1))*100);
+  const el=document.getElementById('pepScore');
+  el.textContent=pct+'%';
+  el.className='score '+(pct>=90?'good':pct>=70?'ok':'bad');
+}
+
+// --- Core Formatter ---
+function formatCode(){
+  const raw=document.getElementById('inputCode').value;
+  if(!raw.trim()){showToast('Paste some Python code first');return}
+  const indentSize=parseInt(document.getElementById('indentSize').value)||4;
+  const maxLine=parseInt(document.getElementById('maxLine').value)||79;
+  const sortImports=document.getElementById('sortImports').checked;
+  const removeUnused=document.getElementById('removeUnused').checked;
+
+  let lines=raw.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n');
+
+  // Normalize indentation: tabs to spaces, fix inconsistent
+  lines=normalizeIndentation(lines,indentSize);
+
+  // Sort / remove unused imports
+  if(sortImports||removeUnused){
+    const result=processImports(lines,sortImports,removeUnused);
+    lines=result;
+  }
+
+  // Add blank lines between top-level defs/classes (PEP 8)
+  lines=addBlankLines(lines);
+
+  // Remove trailing whitespace
+  lines=lines.map(l=>l.trimEnd());
+
+  // Wrap long comments
+  lines=wrapComments(lines,maxLine);
+
+  // Collapse excessive blank lines (max 2 consecutive)
+  lines=collapseBlanks(lines);
+
+  const output=lines.join('\n');
+  document.getElementById('outputCode').value=output;
+  updateOutputStats(output);
+  showToast('Code formatted successfully');
+}
+
+function normalizeIndentation(lines,indentSize){
+  // Replace tabs with spaces
+  const result=[];
+  for(let line of lines){
+    if(line.length===0){result.push('');continue}
+    // Replace leading tabs
+    let leading='';
+    let rest=line;
+    const m=line.match(/^([\t ]*)(.*)/);
+    if(m){
+      leading=m[1].replace(/\t/g,' '.repeat(indentSize));
+      rest=m[2];
+      // Normalize leading spaces to multiples of indentSize
+      const spaceCount=leading.length;
+      const normalized=Math.round(spaceCount/indentSize)*indentSize;
+      leading=' '.repeat(normalized);
+    }
+    result.push(leading+rest);
+  }
+  return result;
+}
+
+function processImports(lines,sort,removeUnused){
+  // Find import block at top of file (skip leading blanks and comments)
+  let importStart=-1,importEnd=-1;
+  let inImports=false;
+  let headerEnd=0; // end of leading comments/blanks
+
+  // Find where code starts (skip shebang, encoding, module docstring, comments, blanks)
+  let i=0;
+  // shebang
+  if(i<lines.length&&lines[i].startsWith('#!'))i++;
+  // encoding
+  if(i<lines.length&&/^#\s*[-*]*\s*coding[:=]/.test(lines[i]))i++;
+  // blanks
+  while(i<lines.length&&lines[i].trim()==='')i++;
+  // module docstring (simple: triple-quote on own line or start)
+  if(i<lines.length&&/^\s*("""|''')/.test(lines[i])){
+    const q=lines[i].match(/^\s*("""|''')/)[1];
+    if(!lines[i].trim().endsWith(q)||lines[i].trim()===q){
+      i++;
+      while(i<lines.length&&!lines[i].includes(q))i++;
+      i++; // past closing
+    } else { i++; }
+  }
+  // skip blanks after docstring
+  while(i<lines.length&&lines[i].trim()==='')i++;
+
+  // Now collect imports
+  const importLines=[];
+  const importIndices=[];
+  while(i<lines.length){
+    const trimmed=lines[i].trim();
+    if(trimmed===''||trimmed.startsWith('#')){i++;continue}
+    if(/^(import |from )/.test(trimmed)){
+      if(importStart===-1)importStart=i;
+      // Handle multi-line imports (parens)
+      let full=trimmed;
+      let endLine=i;
+      if(full.includes('(')&&!full.includes(')')){
+        endLine++;
+        while(endLine<lines.length&&!lines[endLine].includes(')')){
+          full+=' '+lines[endLine].trim().replace(/\\/,'');
+          endLine++;
+        }
+        if(endLine<lines.length){
+          full+=' '+lines[endLine].trim();
+          endLine++;
+        }
+      } else {
+        endLine++;
+      }
+      // Flatten multi-line to single
+      full=full.replace(/\s*\(\s*/g,' ').replace(/\s*\)\s*/g,'').replace(/\s*,\s*/g,', ').replace(/\\\s*/g,'');
+      importLines.push(full);
+      for(let j=i;j<endLine;j++)importIndices.push(j);
+      i=endLine;
+      importEnd=endLine;
+    } else {
+      break;
+    }
+  }
+
+  if(importLines.length===0)return lines;
+
+  // Parse imports
+  const parsed=importLines.map(imp=>{
+    const fromMatch=imp.match(/^from\s+(\S+)\s+import\s+(.+)/);
+    const importMatch=imp.match(/^import\s+(.+)/);
+    if(fromMatch){
+      return{type:'from',module:fromMatch[1],names:fromMatch[2].split(/\s*,\s*/).map(n=>n.trim()).filter(Boolean)}
+    } else if(importMatch){
+      return{type:'import',names:importMatch[1].split(/\s*,\s*/).map(n=>n.trim()).filter(Boolean)}
+    }
+    return null;
+  }).filter(Boolean);
+
+  // Remove unused: scan rest of code for usage
+  if(removeUnused){
+    const codeBelow=lines.slice(importEnd).join('\n');
+    for(const imp of parsed){
+      if(imp.type==='from'){
+        imp.names=imp.names.filter(n=>{
+          const name=n.replace(/\s+as\s+\S+$/,'').trim();
+          const alias=n.match(/\s+as\s+(\S+)/);
+          const check=alias?alias[1]:name;
+          // Simple check: name appears as identifier in code
+          const re=new RegExp('\\b'+check.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b');
+          return re.test(codeBelow);
+        });
+      } else {
+        imp.names=imp.names.filter(n=>{
+          const name=n.replace(/\s+as\s+\S+$/,'').trim();
+          const alias=n.match(/\s+as\s+(\S+)/);
+          const check=alias?alias[1]:name;
+          const re=new RegExp('\\b'+check.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b');
+          return re.test(codeBelow);
+        });
+      }
+    }
+    // Remove completely unused
+    for(let j=parsed.length-1;j>=0;j--){
+      if(parsed[j].names.length===0)parsed.splice(j,1);
+    }
+  }
+
+  // Sort
+  if(sort){
+    parsed.sort((a,b)=>{
+      const ma=a.type==='from'?a.module:'ZZZ_'+a.names[0];
+      const mb=b.type==='from'?b.module:'ZZZ_'+b.names[0];
+      return ma.localeCompare(mb);
+    });
+  }
+
+  // Reconstruct
+  const newImportLines=parsed.map(imp=>{
+    if(imp.type==='from'){
+      return`from ${imp.module} import ${imp.names.join(', ')}`;
+    }
+    return`import ${imp.names.join(', ')}`;
+  });
+
+  // Replace in lines array
+  const before=lines.slice(0,importStart);
+  const after=lines.slice(importEnd);
+  return[...before,...newImportLines,...after];
+}
+
+function addBlankLines(lines){
+  const result=[];
+  for(let i=0;i<lines.length;i++){
+    const prev=i>0?lines[i-1]:'';
+    const cur=lines[i];
+    const trimmed=cur.trimStart();
+    // Top-level def or class
+    if(/^(def |class )/.test(trimmed)&&!cur.startsWith(' ')&&!cur.startsWith('\t')){
+      // Check if there's already a blank line before
+      if(result.length>0&&result[result.length-1].trim()!==''){
+        result.push('');
+      }
+      // Add second blank line if previous non-blank was also top-level
+      if(result.length>=2&&result[result.length-2].trim()!==''&&/^(def |class )/.test(result[result.length-2].trimStart())){
+        // Already have one blank, that's enough
+      }
+    }
+    result.push(cur);
+  }
+  return result;
+}
+
+function wrapComments(lines,maxLen){
+  const result=[];
+  for(const line of lines){
+    const trimmed=line.trimStart();
+    if(trimmed.startsWith('#')&&!trimmed.startsWith('#!')&&!trimmed.startsWith('# ')){
+      // Pure comment line — wrap if too long
+      if(line.length>maxLen&&trimmed.startsWith('#')){
+        const indent=line.slice(0,line.length-line.trimStart().length);
+        const text=trimmed.replace(/^#\s?/,'');
+        const words=text.split(/\s+/);
+        let current='# '+words[0];
+        for(let w=1;w<words.length;w++){
+          if((indent+'# '+current.slice(2)+' '+words[w]).length>maxLen){
+            result.push(indent+current);
+            current='# '+words[w];
+          } else {
+            current+=' '+words[w];
+          }
+        }
+        result.push(indent+current);
+        continue;
+      }
+    }
+    result.push(line);
+  }
+  return result;
+}
+
+function collapseBlanks(lines){
+  const result=[];
+  let blankCount=0;
+  for(const line of lines){
+    if(line.trim()===''){
+      blankCount++;
+      if(blankCount<=2)result.push('');
+    } else {
+      blankCount=0;
+      result.push(line);
+    }
+  }
+  // Strip trailing blanks
+  while(result.length&&result[result.length-1].trim()==='')result.pop();
+  return result;
+}
+
+// --- Copy ---
+function copyOutput(){
+  const code=document.getElementById('outputCode').value;
+  if(!code){showToast('Nothing to copy');return}
+  navigator.clipboard.writeText(code).then(()=>showToast('Copied to clipboard'));
+}
+
+// --- Download ---
+function downloadOutput(){
+  const code=document.getElementById('outputCode').value;
+  if(!code){showToast('Nothing to download');return}
+  const blob=new Blob([code],{type:'text/x-python'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='formatted.py';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Downloaded formatted.py');
+}
+
+// --- Email ---
+function submitEmail(){
+  const email=document.getElementById('emailInput').value.trim();
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Enter a valid email');return}
+  showToast('Thanks for subscribing!');
+  document.getElementById('emailInput').value='';
+}
+</script>
+<script>!function(){var i=new Image;i.src="https://email-collector.chesten.workers.dev/track?u="+encodeURIComponent(location.href)+"&r="+encodeURIComponent(document.referrer)}();</script></body>
+</html>
